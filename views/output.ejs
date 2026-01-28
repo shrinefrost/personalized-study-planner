@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Master Plan</title>
+  <link rel="stylesheet" href="/styles/output_style.css">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+  <main>
+    <h1 class="main-heading"><%= topic %> Mastery</h1>
+    <h3>From fundamentals to interview excellence</h3>
+    <button class="heading-button ">Interview Prep Program</button>
+  </main>
+
+  <section class="Stratergy">
+    <article class="weekday-stratergy sub-Stratergy">
+      <h3>Weekdays Stratergy</h3>
+      <p><%= weekdays %>
+      </p>
+    </article>
+    <article class="weekdend-stratergy sub-Stratergy">
+      <h3>Weekends Stratergy</h3>
+      <p><%= weekends %>
+      </p>
+    </article>
+  </section>
+
+  <section class="progression">
+    <article>
+      <h3>Learning Progression</h3>
+      <p><%= learningProgression %>
+      </p>
+    </article>
+  </section>
+
+
+  <% phases.forEach(element => { %>
+  <section class="phase-cards">
+    <div class="card-info">
+      <div class="heading-daycount">
+        <h3><%= element.phaseName %></h3>
+        <p><%= element.dayRange %></p>
+      </div>
+      <div class="design-focus">
+        <p><%= element.focus %></p>
+      </div>
+    </div>
+    <div class="card-list">
+      <div class="design-practice-type">
+        <li>Practice Type</li>
+        <p><%=element.practiceType %></p>
+      </div>
+
+      <li>Problems</li>
+      <% element.problems.forEach(problem => {%>
+      <a href="<%= problem.url %>" target="_blank" class="problem-card">
+        <div class="problem-info">
+          <p>#<%=problem.number%></p>
+          <h4><%=problem.title%></h4>
+        </div>
+        <span class="difficulty <%= problem.difficulty.toLowerCase() %> "><%= problem.difficulty %></span>
+      </a>
+      <% }) %>
+    </div>
+
+    <!--designing the learning resources part here-->
+
+    <div class="learning-resources">
+      <li class="section-title">Learning Resources</li>
+
+      <div class="video-div advice-grid">
+        <%element.learningResources.videos.forEach(video => {%>
+        <div class="videos advice-block">
+          <p class="advice-heading">Vidoes</p>
+          <p> <%=video%> </p>
+        </div>
+        <% }) %>
+      </div>
+
+      <div class="article-div advice-grid">
+        <%element.learningResources.articles.forEach(article => {%>
+        <a href="<%= article %>" target="_blank" class="article-link">
+          <div class="article-div advice-block">
+            <p class="advice-heading">Article</p>
+            <p>
+              <%= new URL(article).hostname.replace("www.", "") %>
+            </p>
+          </div>
+        </a>
+        <%})%>
+      </div>
+
+    </div>
+
+    <!--Practice Methodology div-->
+
+    <div class="practice-methodology">
+
+      <li class="section-title">Practice Methodology</li>
+
+      <div class="advice-grid">
+        <div class="advice-block">
+          <p class="advice-heading">TIME LIMITS</p>
+          <p><%= element.practiceMethodology.timePerProblem %></p>
+        </div>
+
+        <div class="advice-block">
+          <p class="advice-heading">REVISION</p>
+          <p><%= element.practiceMethodology.revisionSchedule %></p>
+        </div>
+
+        <div class="advice-block">
+          <p class="advice-heading">SUCCESS RATE</p>
+          <p><%= element.practiceMethodology.expectedSuccessRate %></p>
+        </div>
+      </div>
+
+    </div>
+
+
+    <!--Completion Criteria-->
+    <div class="completion-criteria">
+      <li class="section-title">Completion Criteria</li>
+      <div class="criterias">
+
+        <div class="criteria-item">
+          <span class="tick">✓</span>
+          <p><%= element.completionCriteria.independentSolveRate %></p>
+        </div>
+
+        <div class="criteria-item">
+          <span class="tick">✓</span>
+          <p><%= element.completionCriteria.timeBenchmarks %></p>
+        </div>
+
+        <% element.completionCriteria.understandingChecks.forEach(check => { %>
+        <div class="criteria-item">
+          <span class="tick">✓</span>
+          <p><%= check %></p>
+        </div>
+        <% }) %>
+  </section>
+  <% }) %>
+
+</body>
+
+</html>

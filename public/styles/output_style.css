@@ -1,0 +1,368 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+body {
+  /* Body Font (for text) */
+  font-family:
+    "Inter",
+    -apple-system,
+    BlinkMacSystemFont,
+    sans-serif;
+}
+a {
+  text-decoration: none;
+  color: inherit;
+}
+h1,
+h2,
+h3 {
+  font-family: "DM Serif Display", serif;
+}
+
+main {
+  width: 90%;
+  margin: 2rem 7rem;
+  justify-content: center;
+  padding-left: 1.6rem;
+  border-left: 5px solid #4285f4; /* blue vertical line */
+  min-height: 20vh;
+}
+
+main h1 {
+  text-transform: capitalize;
+  font-size: 3.3rem;
+  font-weight: lighter;
+  margin-bottom: 0.2rem;
+}
+
+main h3 {
+  margin-bottom: 0.5rem;
+  font-weight: normal;
+}
+
+main button {
+  padding: 0.5rem 1rem;
+  font-size: 1.2rem;
+  border-radius: 2rem;
+  background: linear-gradient(to right, #4285f4, #34a853);
+  color: white;
+  border: none;
+  box-shadow: 0 0.1rem 0.1rem rgba(0, 0, 0, 0.2);
+  transition: 0.3s ease-in-out;
+  cursor: pointer;
+}
+main button:hover {
+  transform: translateY(-0.3rem);
+  background: linear-gradient(to right, #34a853, #4285f4);
+}
+
+/* lets plan the stratergy area*/
+.Stratergy {
+  width: 75%;
+  min-height: 30vh;
+  margin: 5rem 7rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-evenly;
+  flex-direction: row;
+  z-index: 1;
+}
+
+.sub-Stratergy {
+  background-color: rgb(255, 255, 255);
+  width: 50%;
+  min-height: 30vh;
+  padding-left: 1.6rem;
+  padding-top: 1.6rem;
+  border-radius: 1rem;
+  position: relative;
+  box-shadow: 0 0.1rem 0.1rem rgba(0, 0, 0, 0.2);
+
+  /* border-top: 5px solid #4285f4; blue vertical line */
+}
+.sub-Stratergy::before {
+  content: "";
+  position: absolute;
+  left: 0.5rem;
+  top: -0.2rem;
+  width: 95%;
+  height: 1rem;
+  z-index: -1;
+
+  background: linear-gradient(90deg, #4285f4, #ea4335, #fbbc04, #34a853);
+  border-radius: 1rem;
+}
+.sub-Stratergy h3 {
+  font-size: 1.7rem;
+  margin-bottom: 1rem;
+  font-weight: 150;
+}
+.sub-Stratergy p {
+  font-size: 1.25rem;
+  width: 85%;
+}
+.weekdend-stratergy {
+  margin-left: 2rem;
+}
+
+/*desinging learning Progression card */
+.progression {
+  width: 75%;
+  min-height: 27vh;
+  margin: 5rem 7rem;
+  border-radius: 1rem;
+  box-shadow: 0 0.1rem 0.1rem rgba(0, 0, 0, 0.2);
+
+  position: relative;
+}
+.progression article {
+  background-color: rgb(255, 255, 255);
+  padding-left: 1.6rem;
+  padding-top: 1.6rem;
+
+  margin-bottom: 1rem;
+  z-index: 1;
+}
+.progression h3 {
+  font-size: 1.7rem;
+  margin-bottom: 1rem;
+  font-weight: 200;
+}
+.progression p {
+  font-size: 1.25rem;
+  width: 85%;
+}
+.progression::before {
+  content: "";
+  position: absolute;
+  left: 0.5rem;
+  top: -0.2rem;
+  width: 95%;
+  height: 1rem;
+  z-index: -1;
+  background: linear-gradient(90deg, #4285f4, #ea4335, #fbbc04, #34a853);
+  border-radius: 1rem;
+}
+
+/* designing the cards */
+.phase-cards {
+  margin: 2rem 7rem;
+  min-height: 80vh;
+  width: 75%;
+  padding-left: 1.6rem;
+  padding-top: 1.6rem;
+  box-shadow: 0 0.1rem 0.1rem rgba(0, 0, 0, 0.2);
+  border-radius: 1rem;
+  border-top: 5px solid #4285f4; /* blue vertical line */
+}
+
+.card-info {
+  margin-bottom: 1rem;
+}
+.heading-daycount {
+  margin-bottom: 1.6rem;
+}
+.heading-daycount p {
+  font-size: 0.8rem;
+  font-weight: 100;
+}
+.design-focus {
+  background: linear-gradient(
+    135deg,
+    rgba(234, 67, 53, 0.15),
+    /* Chrome Red shade */ rgba(251, 188, 4, 0.15) /* Chrome Yellow shade */
+  );
+
+  border-left: 5px solid #ea4335; /* blue vertical line */
+  width: 85%;
+  padding: 0.8rem;
+  border-radius: 1rem;
+  font-weight: bold;
+}
+.card-info h3 {
+  font-size: 1.7rem;
+}
+
+.card-list {
+  width: 100%;
+  margin-bottom: 2rem;
+  overflow: hidden;
+}
+
+li {
+  list-style: none;
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-weight: bold;
+  margin-bottom: 1rem;
+}
+li::before {
+  content: "•";
+  color: #4285f4;
+  font-size: 1rem;
+}
+
+.design-practice-type p {
+  margin: 1rem 0rem;
+  padding: 1rem;
+}
+
+.problem-card {
+  width: 85%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 2rem 0rem;
+  padding: 1rem;
+  box-shadow: 0 0.1rem 0.1rem rgba(0, 0, 0, 0.2);
+  border-radius: 1rem;
+  background: rgb(250, 250, 250);
+  cursor: pointer;
+  transition: 0.3s ease-in-out;
+}
+.problem-card:hover {
+  background: linear-gradient(
+    90deg,
+    rgba(234, 67, 53, 0.25),
+    /* Chrome Red */ rgba(251, 188, 5, 0.25),
+    /* Chrome Yellow */ rgba(52, 168, 83, 0.25) /* Chrome Green */
+  );
+
+  box-shadow: 0px 6px 18px rgba(0, 0, 0, 0.08);
+  transform: translateY(-3px);
+}
+
+.difficulty {
+  font-size: 13px;
+  font-weight: bold;
+  padding: 6px 14px;
+
+  border-radius: 1rem; /* pill shape */
+  text-transform: uppercase;
+}
+
+/* Easy green style */
+.difficulty.easy {
+  background: rgba(52, 168, 83, 0.15);
+  color: #34a853;
+}
+.difficulty.medium {
+  background: rgba(251, 188, 5, 0.15);
+  color: #fbbc05;
+}
+
+.difficulty.hard {
+  background: rgba(234, 67, 53, 0.15);
+  color: #ea4335;
+}
+
+/*Learning Resources*/
+
+/*practive methodology*/
+.practice-methodology {
+  margin-top: 1.7rem;
+}
+
+.section-title {
+  font-size: 1.2rem;
+  font-weight: 600;
+  margin-bottom: 1.7rem;
+}
+
+.advice-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2.6rem;
+}
+
+.advice-block {
+  background: #f8fcff;
+  border: 1px solid #e5e7eb;
+  border-radius: 1rem;
+  padding: 1.5rem;
+  min-height: 130px;
+  box-shadow: 0px 2px 6px rgba(0, 0, 0, 0.05);
+  transition: 0.3s ease;
+  margin-bottom: 1rem;
+}
+
+.advice-block:hover {
+  transform: translateY(-4px);
+  box-shadow: 0px 6px 14px rgba(0, 0, 0, 0.08);
+}
+
+.advice-heading {
+  font-size: 14px;
+  font-weight: bold;
+  color: #2563eb;
+  text-transform: uppercase;
+  margin-bottom: 1.2rem;
+}
+
+.advice-block p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* ✅ Section Title */
+.section-title {
+  font-size: 1.125rem; /* 18px */
+  font-weight: 600;
+  margin-bottom: 0.9375rem; /* 15px */
+}
+
+/* ✅ Main Box */
+.criterias {
+  background: #f9fafb;
+  border-radius: 1rem; /* 16px */
+  padding: 1.25rem 1.875rem; /* 20px 30px */
+  position: relative;
+}
+
+/* ✅ Green Vertical Line */
+.criterias::before {
+  content: "";
+  position: absolute;
+
+  top: 0.9375rem; /* 15px */
+  left: 0;
+
+  width: 0.25rem; /* 4px */
+  height: calc(100% - 1.875rem);
+
+  background: #34a853;
+  border-radius: 0.25rem;
+}
+
+/* ✅ Criteria Row Layout */
+.criteria-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem; /* 12px */
+  padding: 1.125rem 0; /* 18px top/bottom */
+}
+
+/* ✅ Divider Line */
+.criteria-item:not(:last-child) {
+  border-bottom: 0.0625rem solid #e5e7eb; /* 1px */
+}
+
+/* ✅ Tick Styling */
+.tick {
+  color: #34a853;
+  font-size: 1.125rem; /* 18px */
+  font-weight: 700;
+}
+
+/* ✅ Text Styling */
+.criteria-item p {
+  margin: 0;
+  font-size: 0.9375rem; /* 15px */
+  line-height: 1.5;
+  color: #111827;
+}

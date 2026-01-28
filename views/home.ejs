@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <link rel="stylesheet" href="/styles/home_style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+  <main>
+    <div class="banner">
+      <h1 class="title"><span class="smart">Smart</span> <span>study</span> Planner</h1>
+      <p class="subtitle">Create a realistic DSA plan powered by AI</p>
+    </div>
+
+    <form class="main-form" action="generate-form" method="POST">
+      <div class="user-topic form-div">
+        <h2 class="required">📔What do you want to study</h2>
+        <input type="text" placeholder="Enter DSA topic(eg.. Arrays & Sliding Window) " name="topic" required>
+      </div>
+      <div class="days-count form-div">
+        <h2>📆Total day you can invest <span class="note">(Optional)</span></h2>
+        <input type="text" placeholder="Number of days(e.g 2 days)" name="targetDays">
+      </div>
+      <div class="daily-time form-div">
+        <h2>🕒Daily time availability</h2>
+        <div class="days">
+          <div class="weekdays form-div">
+            <p class="required">WeekDays <span class="weekdays-span">(Mon-Fri)</span></p>
+            <input type="text" placeholder="1 hour per day" name="weekdays" required>
+          </div>
+          <div class="weekends form-div">
+            <p class="required">WeekEnds <span class="weekends-span">(Sat-Sun)</span></p>
+            <input type="text" placeholder="2 hour per day" name="weekends" required>
+          </div>
+        </div>
+
+      </div>
+      <button type="submit" value="generate-plan">
+        🚀 Generate My Study Plan
+      </button>
+    </form>
+  </main>
+</body>
+
+</html>

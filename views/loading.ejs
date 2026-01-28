@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Generating Your Study Plan...</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles/loading_style.css">
+
+<body>
+  <div class="loading-container">
+    <!-- Header -->
+    <div class="header">
+      <h1 class="logo-text">Smart Study Planner</h1>
+      <p class="subtitle">Creating your personalized DSA study plan</p>
+    </div>
+
+    <!-- Spinner -->
+    <div class="spinner-container">
+      <div class="spinner"></div>
+    </div>
+
+    <!-- Progress Bar -->
+    <div class="progress-wrapper">
+      <div class="progress-bar-container">
+        <div class="progress-bar"></div>
+      </div>
+    </div>
+
+    <!-- Fact Card -->
+    <div class="fact-section">
+      <div class="fact-card">
+        <div class="fact-label">Did You Know?</div>
+        <div class="fact-text" id="fact">
+          Loading interesting fact...
+        </div>
+      </div>
+    </div>
+
+    <!-- Status Text -->
+    <p class="status-text">
+      Analyzing your goals and building your roadmap<span class="status-dots"></span>
+    </p>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+
+  <script>
+    // Array of interesting facts about DSA
+    const facts = [
+      "Binary Search runs in O(log n) time - searching 1 million items takes only 20 comparisons!",
+
+      "Consistent practice beats long sessions. Just 30 minutes daily is more effective than cramming.",
+
+      "Sorting is a prerequisite for binary search - understanding one helps master the other.",
+
+      "The sliding window technique can optimize many array problems from O(n²) to O(n).",
+
+      "Dynamic Programming was named to hide mathematical research - the name sounded impressive but vague!",
+
+      "Google's interview process emphasizes DSA. Even senior engineers solve algorithmic problems.",
+
+      "QuickSort, invented in 1959, is still one of the fastest sorting algorithms in practice.",
+
+      "Explaining your solution out loud (rubber duck debugging) improves problem-solving by 40%."
+    ];
+
+    let currentFactIndex = 0;
+
+    // Update fact with animation
+    function updateFact() {
+      const factText = document.getElementById('fact');
+
+      // Fade out
+      factText.style.animation = 'none';
+
+      // Update text and fade in
+      setTimeout(() => {
+        factText.textContent = facts[currentFactIndex];
+        factText.style.animation = 'fadeInText 0.5s ease-out';
+        currentFactIndex = (currentFactIndex + 1) % facts.length;
+      }, 10);
+    }
+
+    // Initialize first fact
+    updateFact();
+
+    // Change fact every 5 seconds
+    const factInterval = setInterval(updateFact, 5000);
+
+    // Generate plan function (preserving your original functionality)
+    async function generatePlan() {
+      const startTime = Date.now();
+      const MIN_DISPLAY_TIME = 5000; // 5 seconds minimum display time
+
+      try {
+        console.log("calling /generate");
+        const res = await axios.get('/generate');
+
+        const data = res.data;
+        if (data.error) {
+          console.log("error occurred at generate plan app");
+          throw new Error(data.message);
+        }
+
+        // Calculate remaining time to show loading page
+        const elapsedTime = Date.now() - startTime;
+        const remainingTime = Math.max(0, MIN_DISPLAY_TIME - elapsedTime);
+
+        // Wait for remaining time before redirecting
+        setTimeout(() => {
+          // Clear interval before redirect
+          clearInterval(factInterval);
+
+          // Smooth transition
+          document.body.style.opacity = '0';
+          document.body.style.transition = 'opacity 0.5s ease-out';
+
+          setTimeout(() => {
+            window.location.href = "/result";
+          }, 500);
+        }, remainingTime);
+
+      } catch (error) {
+        console.error(error);
+
+        // Calculate remaining time even for errors
+        const elapsedTime = Date.now() - startTime;
+        const remainingTime = Math.max(0, MIN_DISPLAY_TIME - elapsedTime);
+
+        setTimeout(() => {
+          clearInterval(factInterval);
+
+          document.getElementById("fact").innerText =
+            error.response?.data?.message ||
+            "Something went wrong. Please try again.";
+        }, remainingTime);
+      }
+    }
+
+    // Start the generation process
+    generatePlan();
+
+    // Optional: Listen for custom event from parent page
+    window.addEventListener('studyPlanReady', (event) => {
+      clearInterval(factInterval);
+
+      // Smooth transition
+      document.body.style.opacity = '0';
+      document.body.style.transition = 'opacity 0.5s ease-out';
+
+      setTimeout(() => {
+        if (event.detail && event.detail.studyPlan) {
+          localStorage.setItem('studyPlan', JSON.stringify(event.detail.studyPlan));
+        }
+        window.location.href = event.detail.redirectUrl || '/study-plan';
+      }, 500);
+    });
+  </script>
+</body>
+
+</html>
